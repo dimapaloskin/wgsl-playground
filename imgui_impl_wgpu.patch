@@ -1,0 +1,15 @@
+diff --git a/imgui_impl_wgpu/imgui_impl_wgpu.odin b/imgui_impl_wgpu/imgui_impl_wgpu.odin
+index 5295610..5e782be 100644
+--- a/imgui_impl_wgpu/imgui_impl_wgpu.odin
++++ b/imgui_impl_wgpu/imgui_impl_wgpu.odin
+@@ -496,8 +496,8 @@ InvalidateDeviceObjects :: proc() {
+ 	imgui.FontAtlas_SetTexID(io.Fonts, imgui.TextureID{})
+ 
+ 	for &frame in bd.frameResources {
+-		wgpu.BufferRelease(frame.indexBuffer)
+-		wgpu.BufferRelease(frame.vertexBuffer)
++		if frame.indexBuffer != nil do wgpu.BufferRelease(frame.indexBuffer)
++		if frame.vertexBuffer != nil do wgpu.BufferRelease(frame.vertexBuffer)
+ 		delete(frame.indexBufferHost)
+ 		delete(frame.vertexBufferHost)
+ 		frame.indexBufferHost = {}
