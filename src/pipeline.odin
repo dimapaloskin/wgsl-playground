@@ -172,13 +172,9 @@ default_pipeline_create :: proc(
 }
 
 default_pipeline_release :: proc(pip: Pipeline) {
-	if pip.ok {
-		log.debug("RenderPipelineRelease")
-		wgpu.RenderPipelineRelease(pip.rp)
-		log.debug("BindGroupRelease")
-		wgpu.BindGroupRelease(pip.bind_group)
-		log.debug("BufferRelease")
-		wgpu.BufferRelease(pip.uniform_buffer)
-		log.debug("DONE")
-	}
+	if !pip.ok do return
+
+	wgpu.RenderPipelineRelease(pip.rp)
+	wgpu.BindGroupRelease(pip.bind_group)
+	wgpu.BufferRelease(pip.uniform_buffer)
 }
